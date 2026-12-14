@@ -1,0 +1,17 @@
+configuration:
+  modules:
+    name: Moduly M31
+    description: >-
+      Jeden riadok na každý host M31. Stačí host (IP). Voliteľne id (inak m31_<posledné číslo IP>),
+      port (502), unit (Modbus adresa, 1), invert (tlačidlá rozpínacie).
+  poll_ms:
+    name: Perióda čítania vstupov (ms)
+    description: Ako často sa čítajú všetky vstupy jedného hosta (jedným dopytom).
+  counter_ms:
+    name: Perióda kontroly počítadiel (ms)
+    description: Poistka proti stlačeniu kratšiemu ako perióda čítania. 0 = vypnuté.
+  hold_ms:
+    name: Dlhé stlačenie (ms)
+    description: Po tomto čase držania príde udalosť hold.
+  log_level:
+    name: Úroveň logovania

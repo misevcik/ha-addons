@@ -1,0 +1,30 @@
+name: M31 Bridge
+version: "0.1.0"
+slug: m31_bridge
+description: Rýchle čítanie vstupov Ebyte M31 (aj viac hostov) cez Modbus TCP do Home Assistant cez MQTT
+url: https://github.com/misevcik/ha-addons/tree/main/m31_bridge
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: services
+boot: auto
+services:
+  - mqtt:need
+options:
+  modules: []
+  poll_ms: 30
+  counter_ms: 200
+  hold_ms: 500
+  log_level: info
+schema:
+  modules:
+    - host: str
+      id: match(^[a-z0-9_]*$)?
+      port: port?
+      unit: int(1,247)?
+      invert: bool?
+  poll_ms: int(10,1000)
+  counter_ms: int(0,5000)
+  hold_ms: int(100,5000)
+  log_level: list(debug|info)

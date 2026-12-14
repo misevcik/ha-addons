@@ -1,0 +1,17 @@
+configuration:
+  modules:
+    name: M31 modules
+    description: >-
+      One entry per M31 host. Only host (IP) is required. Optional: id (default m31_<last IP
+      octet>), port (502), unit (Modbus address, 1), invert (normally-closed buttons).
+  poll_ms:
+    name: Input poll period (ms)
+    description: How often all inputs of a host are read (one request).
+  counter_ms:
+    name: Counter check period (ms)
+    description: Safety net for presses shorter than the poll period. 0 = off.
+  hold_ms:
+    name: Long press (ms)
+    description: A hold event is sent after the button is held this long.
+  log_level:
+    name: Log level
